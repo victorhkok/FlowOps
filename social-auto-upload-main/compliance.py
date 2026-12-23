@@ -43,7 +43,7 @@ def check_content(data: dict) -> dict:
         errors.append(f"标题 {len(title)} 字，超过{rules['name']}上限 {rules['title_max']} 字")
     if content_kind != "article" and len(desc) > rules.get("desc_max", 1000):  # 公众号长文正文不受 desc_max 限
         errors.append(f"正文 {len(desc)} 字，超过上限 {rules['desc_max']} 字")
-    if not files and content_kind != "article" and platform not in (11, 12):  # X 纯文字/公众号纯长文无素材
+    if not files and content_kind != "article" and platform not in (11, 12, 14):  # X 纯文字/公众号纯长文无素材
         errors.append("没有选择素材")
     if len(tags) > rules["tags_max"]:
         warnings.append(f"话题 {len(tags)} 个，建议不超过 {rules['tags_max']} 个")

@@ -499,3 +499,66 @@ def post_wechat(title, files, tags, account_file, desc="", thumbnail_path=""):
             "message": "草稿已保存，待管理员确认群发",
         })
     return results
+
+
+def post_bilibili(title, files, tags, account_file, desc="", thumbnail_path=""):
+    """B站视频投稿入口：files 取第一个视频，分区 tid 走 tags 的 tid:NNN。"""
+    from uploader.bilibili_uploader.main import BilibiliVideo
+
+    cookies = [Path(BASE_DIR / "cookiesFile" / file) for file in account_file]
+    paths = [Path(BASE_DIR / "videoFile" / file) for file in (files or []) if str(file).strip()]
+    if not paths:
+        raise ValueError("B站投稿缺少视频文件")
+    thumb = ""
+    if thumbnail_path:
+        thumb_path = Path(thumbnail_path)
+        if not thumb_path.is_absolute():
+            thumb_path = Path(BASE_DIR / "videoFile" / thumbnail_path)
+        thumb = str(thumb_path) if thumb_path.exists() else ""
+    results = []
+    for cookie in cookies:
+        logger.info("投稿 platform=13(B站) file={} title={} account={}",
+                    paths[0].name, title, cookie.name)
+        app = BilibiliVideo(title, str(paths[0]), tags, str(cookie),
+                            desc=desc or "", thumbnail_path=thumb)
+        asyncio.run(app.main(), debug=False)
+        results.append(_unverified_result())
+    return results
+
+
+def post_zhihu(title, files, tags, account_file, desc="", content_type="article"):
+    """知乎入口：article=文章（可带图），其余=想法（可纯文字无素材）。"""
+    from uploader.zhihu_uploader.main import ZhihuPost
+
+    cookies = [Path(BASE_DIR / "cookiesFile" / file) for file in account_file]
+    paths = [Path(BASE_DIR / "videoFile" / file) for file in (files or [])
+             if str(file).strip() and str(file).strip() != "article"]
+    results = []
+    for cookie in cookies:
+        logger.info("发布 platform=14(知乎) type={} title={} account={}",
+                    content_type, title, cookie.name)
+        app = ZhihuPost(title, [str(p) for p in paths], tags, str(cookie),
+                        desc=desc or "", content_type=content_type or "article")
+        asyncio.run(app.main(), debug=False)
+        results.append(_unverified_result())
+    return results
+
+
+def post_toutiao(title, files, tags, account_file, desc="",
+                 content_type="image-text", thumbnail_path=""):
+    """头条号入口：video=西瓜视频，其余=图文。"""
+    from uploader.toutiao_uploader.main import ToutiaoPost
+
+    cookies = [Path(BASE_DIR / "cookiesFile" / file) for file in account_file]
+    paths = [Path(BASE_DIR / "videoFile" / file) for file in (files or [])
+             if str(file).strip() and str(file).strip() != "article"]
+    results = []
+    for cookie in cookies:
+        logger.info("发布 platform=15(头条号) type={} title={} account={}",
+                    content_type, title, cookie.name)
+        app = ToutiaoPost(title, [str(p) for p in paths], tags, str(cookie),
+                          desc=desc or "", content_type=content_type or "image-text",
+                          thumbnail_path=thumbnail_path or "")
+        asyncio.run(app.main(), debug=False)
+        results.append(_unverified_result())
+    return results

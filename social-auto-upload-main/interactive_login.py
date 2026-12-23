@@ -231,6 +231,30 @@ PLATFORM_LOGIN_TARGETS = {
         "auth_cookie_names": ("slave_sid", "slave_user", "bizuin", "data_bizuin"),
         "login_url_hints": ("mp.weixin.qq.com/cgi-bin/loginpage", "/login"),
     },
+    "bilibili": {
+        "type": 13,
+        "label": "B站",
+        "url": "https://passport.bilibili.com/login",
+        "login_form": "",
+        "auth_cookie_names": ("SESSDATA", "bili_jct", "DedeUserID"),
+        "login_url_hints": ("passport.bilibili.com/login",),
+    },
+    "zhihu": {
+        "type": 14,
+        "label": "知乎",
+        "url": "https://www.zhihu.com/signin",
+        "login_form": "",
+        "auth_cookie_names": ("z_c0",),
+        "login_url_hints": ("/signin",),
+    },
+    "toutiao": {
+        "type": 15,
+        "label": "头条号",
+        "url": "https://mp.toutiao.com/auth/page/login",
+        "login_form": "",
+        "auth_cookie_names": ("sessionid", "sessionid_ss"),
+        "login_url_hints": ("/auth/page/login", "sso.toutiao.com"),
+    },
     "alipay": {
         "type": 10,
         "label": "支付宝生活号",
@@ -262,6 +286,9 @@ PLATFORM_AUTH_URL_PATTERNS: dict[str, tuple[str, ...]] = {
     "alipay": ("/life-account/", "/content-creation/", "c.alipay.com/api"),
     "x": ("/i/api/", "api.x.com"),
     "wechat": ("mp.weixin.qq.com/cgi-bin/home", "mp.weixin.qq.com/cgi-bin/appmsg"),
+    "bilibili": ("api.bilibili.com/x/web-interface/nav", "member.bilibili.com"),
+    "zhihu": ("www.zhihu.com/api/v4/me", "zhuanlan.zhihu.com"),
+    "toutiao": ("mp.toutiao.com/mp/agw/", "mp.toutiao.com/profile_v4/"),
 }
 
 

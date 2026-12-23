@@ -3948,7 +3948,7 @@ def postVideo():
             "无权向以下账号发布：" + "、".join(out_of_scope)
         )
 
-    if not file_list and content_type != 'article' and platform_type not in (11, 12):  # X 纯文字/公众号纯长文无素材
+    if not file_list and content_type != 'article' and platform_type not in (11, 12, 14):  # X 纯文字/公众号纯长文无素材
         return jsonify({"code": 400, "msg": "文件列表不能为空", "data": None}), 400
     if not account_list:
         return jsonify({"code": 400, "msg": "账号列表不能为空", "data": None}), 400
@@ -4095,7 +4095,7 @@ def postVideoBatch():
             return jsonify({"code": 400, "msg": "该平台不支持图文发布", "data": None}), 400
         if content_type == 'article' and not supports_article(batch_platform):
             return jsonify({"code": 400, "msg": "该平台不支持长文发布", "data": None}), 400
-        if not file_list and content_type != 'article' and batch_platform not in (11, 12):
+        if not file_list and content_type != 'article' and batch_platform not in (11, 12, 14):
             return jsonify({"code": 400, "msg": "文件列表不能为空", "data": None}), 400
         if not account_list:
             return jsonify({"code": 400, "msg": "账号列表不能为空", "data": None}), 400

@@ -48,6 +48,9 @@ BUSINESS_LOGGERS = (
     ("hupu_logger", "hupu", "logs/hupu.log"),
     ("x_logger", "x", "logs/x.log"),
     ("wechat_logger", "wechat", "logs/wechat.log"),
+    ("bilibili_logger", "bilibili", "logs/bilibili.log"),
+    ("zhihu_logger", "zhihu", "logs/zhihu.log"),
+    ("toutiao_logger", "toutiao", "logs/toutiao.log"),
 )
 
 

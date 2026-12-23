@@ -815,7 +815,7 @@ const availableAccounts = computed(() => {
 // 账号选择弹窗：平台筛选与批量选择
 const dialogPlatformFilter = ref('全部')
 const dialogPlatformOptions = computed(() => {
-  const order = ['抖音', '快手', '视频号', '小红书', '微博', '百家号', '虎扑', 'YouTube', 'TikTok', '支付宝生活号', 'X', '微信公众号']
+  const order = ['抖音', '快手', '视频号', '小红书', '微博', '百家号', '虎扑', 'YouTube', 'TikTok', '支付宝生活号', 'X', '微信公众号', 'B站', '知乎', '头条号']
   const present = [...new Set(accountStore.accounts.map(acc => acc.platform))]
   return order.filter(p => present.includes(p)).concat(present.filter(p => !order.includes(p)))
 })

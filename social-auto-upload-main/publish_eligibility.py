@@ -136,6 +136,27 @@ PLATFORM_PUBLISH_PROBES: dict[int, dict[str, Any]] = {
         "blocked_markers": ("账号已被封", "功能已被限制", "请使用管理员微信扫码"),
         "ready_selectors": ("a[href*='appmsg']", "[class*='draft']"),
     },
+    13: {
+        "label": "B站",
+        "url": "https://member.bilibili.com/platform/upload/video/frame",
+        "login_url_hints": ("passport.bilibili.com",),
+        "blocked_markers": ("账号已被封禁", "投稿功能已被限制"),
+        "ready_selectors": ('input[type="file"]',),
+    },
+    14: {
+        "label": "知乎",
+        "url": "https://zhuanlan.zhihu.com/write",
+        "login_url_hints": ("/signin",),
+        "blocked_markers": ("账号已被封禁", "禁言"),
+        "ready_selectors": ('textarea[placeholder*="标题"]', '[contenteditable="true"]'),
+    },
+    15: {
+        "label": "头条号",
+        "url": "https://mp.toutiao.com/profile_v4/graphic/publish",
+        "login_url_hints": ("/auth/page/login", "sso.toutiao.com"),
+        "blocked_markers": ("账号已被封禁", "功能已被限制"),
+        "ready_selectors": ('textarea[placeholder*="标题"]', '[contenteditable="true"]'),
+    },
     10: {
         "label": "支付宝生活号",
         "url": "https://c.alipay.com/page/content-creation/posts",

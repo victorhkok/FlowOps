@@ -84,6 +84,9 @@ PLATFORM_SESSION_COOKIES: dict[int, tuple[str, ...]] = {
     10: ("ALIPAYJSESSIONID", "zone"),                                     # 支付宝生活号
     11: ("auth_token", "ct0"),                                            # X
     12: ("slave_sid", "slave_user", "bizuin"),                            # 微信公众号
+    13: ("SESSDATA", "bili_jct", "DedeUserID"),                           # B站
+    14: ("z_c0",),                                                        # 知乎
+    15: ("sessionid", "sessionid_ss"),                                    # 头条号
 }
 
 #: 平台专属设备票：刷新它们 = 这次访问被平台当成一次真实浏览。
@@ -99,6 +102,9 @@ PLATFORM_DEVICE_COOKIES: dict[int, tuple[str, ...]] = {
     10: ("cna", "xlly_s", "session.cookie"),
     11: ("guest_id", "personalization_id"),
     12: ("mm_lang", "ua_id"),
+    13: ("buvid3", "buvid4", "b_nut"),
+    14: ("_xsrf", "d_c0"),
+    15: ("tt_webid", "s_v_web_id"),
 }
 
 

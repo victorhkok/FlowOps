@@ -2967,7 +2967,7 @@ def _finalize_job(
         try:
             from notify_ops import notify
 
-            names = {1: '小红书', 2: '视频号', 3: '抖音', 4: '快手', 5: '微博', 6: '百家号', 7: '虎扑', 8: 'YouTube', 9: 'TikTok', 10: '支付宝生活号', 11: 'X', 12: '微信公众号'}
+            names = {1: '小红书', 2: '视频号', 3: '抖音', 4: '快手', 5: '微博', 6: '百家号', 7: '虎扑', 8: 'YouTube', 9: 'TikTok', 10: '支付宝生活号', 11: 'X', 12: '微信公众号', 13: 'B站', 14: '知乎', 15: '头条号'}
             notify(
                 '发布失败' if status == 'failed' else '发布部分失败',
                 '平台：%s' % names.get(int(job['type']), job['type'])
@@ -3832,7 +3832,7 @@ def run_patrol_once():
             if not alive and (previous is None or previous['alive']):
                 try:
                     from notify_ops import notify
-                    names = {1: '小红书', 2: '视频号', 3: '抖音', 4: '快手', 5: '微博', 6: '百家号', 7: '虎扑', 8: 'YouTube', 9: 'TikTok', 10: '支付宝生活号', 11: 'X', 12: '微信公众号'}
+                    names = {1: '小红书', 2: '视频号', 3: '抖音', 4: '快手', 5: '微博', 6: '百家号', 7: '虎扑', 8: 'YouTube', 9: 'TikTok', 10: '支付宝生活号', 11: 'X', 12: '微信公众号', 13: 'B站', 14: '知乎', 15: '头条号'}
                     notify('账号登录过期', '平台：%s' % names.get(row['type'], row['type']) + '\n账号：' + row['userName'] + '\n请重新扫码登录。', 'warning')
                 except Exception:
                     pass

@@ -171,6 +171,44 @@ PLATFORM_META: dict[int, dict[str, Any]] = {
         "tags_max": 10,
         "desc_max": 5000,
     },
+    13: {
+        "name": "B站",
+        "supports_timer": True,
+        "supports_draft": False,
+        "verification_supported": False,
+        "supports_image_text": False,
+        "supports_article": False,
+        "supports_remote_manage": False,
+        # 标题上限 80 字；分区 tid 走 tags 的 tid:NNN
+        "title_max": 80,
+        "tags_max": 10,
+        "desc_max": 2000,
+    },
+    14: {
+        "name": "知乎",
+        "supports_timer": True,
+        "supports_draft": False,
+        "verification_supported": False,
+        "supports_image_text": True,
+        # 文章 + 想法；想法可无素材纯文字
+        "supports_article": True,
+        "supports_remote_manage": False,
+        "title_max": 100,
+        "tags_max": 10,
+        "desc_max": 5000,
+    },
+    15: {
+        "name": "头条号",
+        "supports_timer": True,
+        "supports_draft": False,
+        "verification_supported": False,
+        "supports_image_text": True,
+        "supports_article": True,
+        "supports_remote_manage": False,
+        "title_max": 30,
+        "tags_max": 10,
+        "desc_max": 5000,
+    },
     10: {
         "name": "支付宝生活号",
         "supports_timer": False,
@@ -412,6 +450,34 @@ def _publish_wechat(**kw):
     )
 
 
+def _publish_bilibili(**kw):
+    from myUtils.postVideo import post_bilibili
+    return post_bilibili(
+        title=kw["title"], files=kw.get("files") or [], tags=kw["tags"],
+        account_file=kw["account_list"], desc=kw.get("desc", ""),
+        thumbnail_path=kw.get("thumbnail", "") or "",
+    )
+
+
+def _publish_zhihu(**kw):
+    from myUtils.postVideo import post_zhihu
+    return post_zhihu(
+        title=kw["title"], files=kw.get("files") or [], tags=kw["tags"],
+        account_file=kw["account_list"], desc=kw.get("desc", ""),
+        content_type=kw.get("contentType") or "article",
+    )
+
+
+def _publish_toutiao(**kw):
+    from myUtils.postVideo import post_toutiao
+    return post_toutiao(
+        title=kw["title"], files=kw.get("files") or [], tags=kw["tags"],
+        account_file=kw["account_list"], desc=kw.get("desc", ""),
+        content_type=kw.get("contentType") or "image-text",
+        thumbnail_path=kw.get("thumbnail", "") or "",
+    )
+
+
 PUBLISHERS: dict[int, Callable[..., None]] = {
     1: _publish_xhs,
     2: _publish_tencent,
@@ -425,6 +491,9 @@ PUBLISHERS: dict[int, Callable[..., None]] = {
     10: lambda **kw: _publish_simple(10, **kw),
     11: _publish_x,
     12: _publish_wechat,
+    13: _publish_bilibili,
+    14: _publish_zhihu,
+    15: _publish_toutiao,
 }
 
 

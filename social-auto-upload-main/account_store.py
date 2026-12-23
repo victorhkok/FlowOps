@@ -145,6 +145,24 @@ PLATFORMS: dict[int, dict[str, Any]] = {
         "id_storage": (),
         "id_cookies": (),
     },
+    13: {
+        "key": "bilibili",
+        "label": "B站",
+        "id_storage": (),
+        "id_cookies": ("DedeUserID",),
+    },
+    14: {
+        "key": "zhihu",
+        "label": "知乎",
+        "id_storage": (),
+        "id_cookies": (),
+    },
+    15: {
+        "key": "toutiao",
+        "label": "头条号",
+        "id_storage": (),
+        "id_cookies": (),
+    },
     10: {
         "key": "alipay",
         "label": "支付宝生活号",

@@ -52,7 +52,10 @@ export const useAccountStore = defineStore('account', () => {
     9: 'TikTok',
     10: '支付宝生活号',
     11: 'X',
-    12: '微信公众号'
+    12: '微信公众号',
+    13: 'B站',
+    14: '知乎',
+    15: '头条号'
   }
   
   // 设置账号列表
