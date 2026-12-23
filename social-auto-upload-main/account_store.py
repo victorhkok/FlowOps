@@ -138,6 +138,13 @@ PLATFORMS: dict[int, dict[str, Any]] = {
         "id_storage": (),
         "id_cookies": (),
     },
+    12: {
+        "key": "wechat",
+        "label": "微信公众号",
+        # 后台 cookie 无稳定账号 ID，拿不到强身份按 cookie 文件去重
+        "id_storage": (),
+        "id_cookies": (),
+    },
     10: {
         "key": "alipay",
         "label": "支付宝生活号",

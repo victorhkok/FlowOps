@@ -815,7 +815,7 @@ const availableAccounts = computed(() => {
 // 账号选择弹窗：平台筛选与批量选择
 const dialogPlatformFilter = ref('全部')
 const dialogPlatformOptions = computed(() => {
-  const order = ['抖音', '快手', '视频号', '小红书', '微博', '百家号', '虎扑', 'YouTube', 'TikTok', '支付宝生活号', 'X']
+  const order = ['抖音', '快手', '视频号', '小红书', '微博', '百家号', '虎扑', 'YouTube', 'TikTok', '支付宝生活号', 'X', '微信公众号']
   const present = [...new Set(accountStore.accounts.map(acc => acc.platform))]
   return order.filter(p => present.includes(p)).concat(present.filter(p => !order.includes(p)))
 })
@@ -1151,7 +1151,7 @@ const confirmPublish = async (tab) => {
   tab.publishing = true // 设置发布状态为进行中
 
   // 数据验证
-  if (tab.fileList.length === 0 && Number(tab.selectedPlatform) !== 11) {
+  if (tab.fileList.length === 0 && ![11, 12].includes(Number(tab.selectedPlatform))) {
     const message = tab.contentType === 'image-text' ? '请先上传图文图片' : '请先上传视频文件'
     ElMessage.error(message)
     tab.publishing = false

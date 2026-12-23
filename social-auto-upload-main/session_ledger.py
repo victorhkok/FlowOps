@@ -83,6 +83,7 @@ PLATFORM_SESSION_COOKIES: dict[int, tuple[str, ...]] = {
     9: ("sessionid", "sessionid_ss", "sid_guard"),                        # TikTok
     10: ("ALIPAYJSESSIONID", "zone"),                                     # 支付宝生活号
     11: ("auth_token", "ct0"),                                            # X
+    12: ("slave_sid", "slave_user", "bizuin"),                            # 微信公众号
 }
 
 #: 平台专属设备票：刷新它们 = 这次访问被平台当成一次真实浏览。
@@ -97,6 +98,7 @@ PLATFORM_DEVICE_COOKIES: dict[int, tuple[str, ...]] = {
     9: ("tt_webid_v2", "ttwid", "msToken"),
     10: ("cna", "xlly_s", "session.cookie"),
     11: ("guest_id", "personalization_id"),
+    12: ("mm_lang", "ua_id"),
 }
 
 

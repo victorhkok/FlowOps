@@ -222,6 +222,15 @@ PLATFORM_LOGIN_TARGETS = {
         "auth_cookie_names": ("auth_token", "ct0", "twid"),
         "login_url_hints": ("/i/flow/login", "/login"),
     },
+    "wechat": {
+        "type": 12,
+        "label": "微信公众号",
+        # 管理员微信扫码登录公众号后台；登录态较短，过期需重新扫码
+        "url": "https://mp.weixin.qq.com/",
+        "login_form": "",
+        "auth_cookie_names": ("slave_sid", "slave_user", "bizuin", "data_bizuin"),
+        "login_url_hints": ("mp.weixin.qq.com/cgi-bin/loginpage", "/login"),
+    },
     "alipay": {
         "type": 10,
         "label": "支付宝生活号",
@@ -252,6 +261,7 @@ PLATFORM_AUTH_URL_PATTERNS: dict[str, tuple[str, ...]] = {
     "tiktok": ("/api/user/detail", "/tiktokstudio/api/", "/api/post/"),
     "alipay": ("/life-account/", "/content-creation/", "c.alipay.com/api"),
     "x": ("/i/api/", "api.x.com"),
+    "wechat": ("mp.weixin.qq.com/cgi-bin/home", "mp.weixin.qq.com/cgi-bin/appmsg"),
 }
 
 

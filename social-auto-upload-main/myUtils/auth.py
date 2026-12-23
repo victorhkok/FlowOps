@@ -303,6 +303,9 @@ async def check_cookie(type, file_path):
         case 11:
             from uploader.x_uploader.main import cookie_auth as x_cookie_auth
             return await x_cookie_auth(str(Path(BASE_DIR / "cookiesFile" / file_path)))
+        case 12:
+            from uploader.wechat_uploader.main import cookie_auth as wechat_cookie_auth
+            return await wechat_cookie_auth(str(Path(BASE_DIR / "cookiesFile" / file_path)))
         case _:
             return False
 

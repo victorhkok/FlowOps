@@ -463,3 +463,39 @@ def post_x(title, files, tags, account_file, desc="", content_type="video"):
         asyncio.run(app.main(), debug=False)
         results.append(_unverified_result())
     return results
+
+
+def post_wechat(title, files, tags, account_file, desc="", thumbnail_path=""):
+    """微信公众号草稿入口：填标题/正文/封面/摘要保存为草稿，绝不群发。
+
+    files 为图片列表（第一张或 thumbnail 作封面，其余插入正文）；
+    正文走 desc（Markdown/纯文本）。结果落 draft 阶段，状态记
+    「草稿已保存，待管理员确认群发」。
+    """
+    from uploader.wechat_uploader.main import WeChatDraft
+
+    cookies = [Path(BASE_DIR / "cookiesFile" / file) for file in account_file]
+    paths = [Path(BASE_DIR / "videoFile" / file) for file in (files or [])
+             if str(file).strip() and str(file).strip() != "article"]
+    thumb = ""
+    if thumbnail_path:
+        thumb_path = Path(thumbnail_path)
+        if not thumb_path.is_absolute():
+            thumb_path = Path(BASE_DIR / "videoFile" / thumbnail_path)
+        thumb = str(thumb_path) if thumb_path.exists() else ""
+    results = []
+    for cookie in cookies:
+        logger.info("存草稿 platform=12(微信公众号) files={} title={} account={}",
+                    [p.name for p in paths], title, cookie.name)
+        app = WeChatDraft(title, [str(p) for p in paths], tags, str(cookie),
+                          desc=desc or "", thumbnail_path=thumb)
+        asyncio.run(app.main(), debug=False)
+        results.append({
+            "verified": False,
+            "state": "draft",
+            "remote_status": "draft",
+            "post_id": "",
+            "verification": "draft-only",
+            "message": "草稿已保存，待管理员确认群发",
+        })
+    return results

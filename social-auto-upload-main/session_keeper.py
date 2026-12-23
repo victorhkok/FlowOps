@@ -51,7 +51,7 @@ from utils.account_serial import account_key, account_serial
 
 # 平台 → 基线小时数
 BASE_HOURS = {1: 24.0, 2: 30.0, 3: 36.0, 4: 48.0, 5: 48.0, 6: 48.0,
-              7: 48.0, 8: 48.0, 9: 48.0, 10: 48.0, 11: 48.0}
+              7: 48.0, 8: 48.0, 9: 48.0, 10: 48.0, 11: 48.0, 12: 6.0}  # 公众号登录态短，基线 6h
 
 #: 串行平台：同一时刻只允许一个探针（视频号多开会互相踢）
 SERIAL_PLATFORMS = {2}
@@ -93,7 +93,7 @@ def base_hours(platform: int | str) -> float:
     platform_id = int(platform or 0)
     names = {
         1: "XHS", 2: "CHANNELS", 3: "DOUYIN", 4: "KS", 5: "WEIBO",
-        6: "BAIJIAHAO", 7: "HUPU", 8: "YOUTUBE", 9: "TIKTOK", 10: "ALIPAY", 11: "X",
+        6: "BAIJIAHAO", 7: "HUPU", 8: "YOUTUBE", 9: "TIKTOK", 10: "ALIPAY", 11: "X", 12: "WECHAT",
     }
     override = os.environ.get(f"FLOWOPS_KEEPER_HOURS_{names.get(platform_id, 'OTHER')}", "")
     if override:
@@ -574,7 +574,7 @@ def _maybe_warn(account: dict, payload: dict[str, Any]) -> None:
 def session_probe_label(platform: Any) -> str:
     return {
         1: "小红书", 2: "视频号", 3: "抖音", 4: "快手", 5: "微博", 6: "百家号",
-        7: "虎扑", 8: "YouTube", 9: "TikTok", 10: "支付宝生活号", 11: "X",
+        7: "虎扑", 8: "YouTube", 9: "TikTok", 10: "支付宝生活号", 11: "X", 12: "微信公众号",
     }.get(int(platform or 0), f"平台{platform}")
 
 

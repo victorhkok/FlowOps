@@ -156,6 +156,21 @@ PLATFORM_META: dict[int, dict[str, Any]] = {
         "tags_max": 10,
         "desc_max": 280,
     },
+    12: {
+        "name": "微信公众号",
+        # 定时只控制何时存草稿（本地队列到点触发），群发由管理员确认
+        "supports_timer": True,
+        "supports_draft": True,
+        "verification_supported": False,
+        "supports_image_text": True,
+        # 唯一支持长文的平台：发布=存草稿，绝不自动群发
+        "supports_article": True,
+        "supports_remote_manage": False,
+        # 标题上限 64 字；正文为长文，desc_max 仅作合规兜底（article 豁免）
+        "title_max": 64,
+        "tags_max": 10,
+        "desc_max": 5000,
+    },
     10: {
         "name": "支付宝生活号",
         "supports_timer": False,
@@ -388,6 +403,15 @@ def _publish_x(**kw):
     )
 
 
+def _publish_wechat(**kw):
+    from myUtils.postVideo import post_wechat
+    return post_wechat(
+        title=kw["title"], files=kw.get("files") or [], tags=kw["tags"],
+        account_file=kw["account_list"], desc=kw.get("desc", ""),
+        thumbnail_path=kw.get("thumbnail", "") or "",
+    )
+
+
 PUBLISHERS: dict[int, Callable[..., None]] = {
     1: _publish_xhs,
     2: _publish_tencent,
@@ -400,6 +424,7 @@ PUBLISHERS: dict[int, Callable[..., None]] = {
     9: lambda **kw: _publish_simple(9, **kw),
     10: lambda **kw: _publish_simple(10, **kw),
     11: _publish_x,
+    12: _publish_wechat,
 }
 
 

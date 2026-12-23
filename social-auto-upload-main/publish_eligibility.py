@@ -127,6 +127,15 @@ PLATFORM_PUBLISH_PROBES: dict[int, dict[str, Any]] = {
         "blocked_markers": ("Account suspended", "Your account is suspended", "Verify your identity", "账号已被冻结"),
         "ready_selectors": ('[data-testid="tweetTextarea_0"]', '[data-testid="tweetButton"]'),
     },
+    12: {
+        "label": "微信公众号",
+        # 草稿模式自检：能进后台首页（见草稿箱/新的创作）即视为可存草稿；
+        # 编辑页需 token 拼接，自检不新建图文，避免产生空草稿
+        "url": "https://mp.weixin.qq.com/",
+        "login_url_hints": ("cgi-bin/loginpage", "/login"),
+        "blocked_markers": ("账号已被封", "功能已被限制", "请使用管理员微信扫码"),
+        "ready_selectors": ("a[href*='appmsg']", "[class*='draft']"),
+    },
     10: {
         "label": "支付宝生活号",
         "url": "https://c.alipay.com/page/content-creation/posts",
