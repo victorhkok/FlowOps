@@ -3948,7 +3948,7 @@ def postVideo():
             "无权向以下账号发布：" + "、".join(out_of_scope)
         )
 
-    if not file_list and content_type != 'article':
+    if not file_list and content_type != 'article' and platform_type != 11:  # X 纯文字推文无素材
         return jsonify({"code": 400, "msg": "文件列表不能为空", "data": None}), 400
     if not account_list:
         return jsonify({"code": 400, "msg": "账号列表不能为空", "data": None}), 400

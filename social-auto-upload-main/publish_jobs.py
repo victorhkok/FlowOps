@@ -851,7 +851,7 @@ def _expand_publish_items(job) -> None:
     content_type = str(extra.get('contentType') or 'video') if extra.get('contentType') in ('image-text', 'article') else 'video'
     rows = []
     # 兼容历史 article 任务：新 API 已拒绝长文，旧任务仍需能展开并明确失败。
-    item_files = [str(files[0])] if image_text and files else (files or (['article'] if image_text else []))
+    item_files = [str(files[0])] if image_text and files else (files or (['article'] if image_text else ([''] if int(job['type']) == 11 else [])))
     with get_conn() as c:
         schedule_rows = c.execute(
             "SELECT account,file,scheduled_at FROM scheduled_items "
@@ -2967,7 +2967,7 @@ def _finalize_job(
         try:
             from notify_ops import notify
 
-            names = {1: '小红书', 2: '视频号', 3: '抖音', 4: '快手', 5: '微博', 6: '百家号', 7: '虎扑', 8: 'YouTube', 9: 'TikTok', 10: '支付宝生活号'}
+            names = {1: '小红书', 2: '视频号', 3: '抖音', 4: '快手', 5: '微博', 6: '百家号', 7: '虎扑', 8: 'YouTube', 9: 'TikTok', 10: '支付宝生活号', 11: 'X'}
             notify(
                 '发布失败' if status == 'failed' else '发布部分失败',
                 '平台：%s' % names.get(int(job['type']), job['type'])
@@ -3832,7 +3832,7 @@ def run_patrol_once():
             if not alive and (previous is None or previous['alive']):
                 try:
                     from notify_ops import notify
-                    names = {1: '小红书', 2: '视频号', 3: '抖音', 4: '快手', 5: '微博', 6: '百家号', 7: '虎扑', 8: 'YouTube', 9: 'TikTok', 10: '支付宝生活号'}
+                    names = {1: '小红书', 2: '视频号', 3: '抖音', 4: '快手', 5: '微博', 6: '百家号', 7: '虎扑', 8: 'YouTube', 9: 'TikTok', 10: '支付宝生活号', 11: 'X'}
                     notify('账号登录过期', '平台：%s' % names.get(row['type'], row['type']) + '\n账号：' + row['userName'] + '\n请重新扫码登录。', 'warning')
                 except Exception:
                     pass

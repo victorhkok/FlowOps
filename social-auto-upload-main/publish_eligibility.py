@@ -120,6 +120,13 @@ PLATFORM_PUBLISH_PROBES: dict[int, dict[str, Any]] = {
         "blocked_markers": ("Verify to continue", "Complete your profile", "Account is restricted"),
         "ready_selectors": ("input[type=file]", "[class*='upload']"),
     },
+    11: {
+        "label": "X",
+        "url": "https://x.com/compose/post",
+        "login_url_hints": ("/i/flow/login", "/login"),
+        "blocked_markers": ("Account suspended", "Your account is suspended", "Verify your identity", "账号已被冻结"),
+        "ready_selectors": ('[data-testid="tweetTextarea_0"]', '[data-testid="tweetButton"]'),
+    },
     10: {
         "label": "支付宝生活号",
         "url": "https://c.alipay.com/page/content-creation/posts",

@@ -213,6 +213,15 @@ PLATFORM_LOGIN_TARGETS = {
         "auth_cookie_names": ("sessionid", "sessionid_ss", "sid_tt", "sid_guard"),
         "login_url_hints": ("/login", "passport", "signin"),
     },
+    "x": {
+        "type": 11,
+        "label": "X",
+        # 无扫码：账号密码登录，可能触发邮箱/手机验证码，本人完成
+        "url": "https://x.com/i/flow/login",
+        "login_form": "",
+        "auth_cookie_names": ("auth_token", "ct0", "twid"),
+        "login_url_hints": ("/i/flow/login", "/login"),
+    },
     "alipay": {
         "type": 10,
         "label": "支付宝生活号",
@@ -242,6 +251,7 @@ PLATFORM_AUTH_URL_PATTERNS: dict[str, tuple[str, ...]] = {
     "youtube": ("/youtubei/v1/", "/youtubei/v1/notification"),
     "tiktok": ("/api/user/detail", "/tiktokstudio/api/", "/api/post/"),
     "alipay": ("/life-account/", "/content-creation/", "c.alipay.com/api"),
+    "x": ("/i/api/", "api.x.com"),
 }
 
 

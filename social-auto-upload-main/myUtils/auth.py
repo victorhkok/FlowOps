@@ -300,6 +300,9 @@ async def check_cookie(type, file_path):
         case 10:
             from uploader.alipay_uploader.main import cookie_auth as alipay_cookie_auth
             return await alipay_cookie_auth(str(Path(BASE_DIR / "cookiesFile" / file_path)))
+        case 11:
+            from uploader.x_uploader.main import cookie_auth as x_cookie_auth
+            return await x_cookie_auth(str(Path(BASE_DIR / "cookiesFile" / file_path)))
         case _:
             return False
 

@@ -770,7 +770,8 @@ const platformMeta = {
   '虎扑': { key: 'hupu', type: 7, loginKey: 'hupu' },
   'YouTube': { key: 'youtube', type: 8, loginKey: 'youtube' },
   'TikTok': { key: 'tiktok', type: 9, loginKey: 'tiktok' },
-  '支付宝生活号': { key: 'alipay', type: 10, loginKey: 'alipay' }
+  '支付宝生活号': { key: 'alipay', type: 10, loginKey: 'alipay' },
+  'X': { key: 'x', type: 11, loginKey: 'x' }
 }
 const platformOptions = Object.keys(platformMeta)
 // 走"官方登录窗口"的平台：把平台真实登录页拉到对话框里完成登录。

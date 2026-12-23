@@ -99,6 +99,12 @@ PLATFORM_TOUCH_TARGETS: dict[int, dict[str, Any]] = {
         "login_markers": ("Log in", "登录后查看", "扫码登录"),
         "risk_markers": ("Verify", "安全验证", "too many requests", "访问受限"),
     },
+    11: {
+        "label": "X",
+        "urls": ("https://x.com/home",),
+        "login_markers": ("Sign in to X", "登录 X", "Log in"),
+        "risk_markers": ("Verify your identity", "安全验证", "too many requests", "访问受限", "Account suspended"),
+    },
     10: {
         "label": "支付宝生活号",
         "urls": ("https://c.alipay.com/page/life-account/index",),
@@ -377,7 +383,7 @@ async def touch_douyin(
 def probe_platform_label(platform: int | str) -> str:
     return {
         1: "小红书", 2: "视频号", 3: "抖音", 4: "快手", 5: "微博", 6: "百家号",
-        7: "虎扑", 8: "YouTube", 9: "TikTok", 10: "支付宝生活号",
+        7: "虎扑", 8: "YouTube", 9: "TikTok", 10: "支付宝生活号", 11: "X",
     }.get(int(platform or 0), f"平台{platform}")
 
 

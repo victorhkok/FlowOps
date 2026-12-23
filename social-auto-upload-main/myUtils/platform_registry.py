@@ -141,6 +141,21 @@ PLATFORM_META: dict[int, dict[str, Any]] = {
         "tags_max": 10,
         "desc_max": 2200,
     },
+    11: {
+        "name": "X",
+        # 定时走 FlowOps 本地队列到点触发，不用 X 自带排期
+        "supports_timer": True,
+        "supports_draft": False,
+        "verification_supported": False,
+        # 图文=带图推文；纯文字推文由发布入口单独放行
+        "supports_image_text": True,
+        "supports_article": False,
+        "supports_remote_manage": False,
+        # 免费账号单条 280 字，标题+正文+话题合计受此限
+        "title_max": 280,
+        "tags_max": 10,
+        "desc_max": 280,
+    },
     10: {
         "name": "支付宝生活号",
         "supports_timer": False,
@@ -364,6 +379,15 @@ def _publish_baijiahao(**kw):
     )
 
 
+def _publish_x(**kw):
+    from myUtils.postVideo import post_x
+    return post_x(
+        title=kw["title"], files=kw.get("files") or [], tags=kw["tags"],
+        account_file=kw["account_list"], desc=kw.get("desc", ""),
+        content_type=kw.get("contentType") or "video",
+    )
+
+
 PUBLISHERS: dict[int, Callable[..., None]] = {
     1: _publish_xhs,
     2: _publish_tencent,
@@ -375,6 +399,7 @@ PUBLISHERS: dict[int, Callable[..., None]] = {
     8: lambda **kw: _publish_simple(8, **kw),
     9: lambda **kw: _publish_simple(9, **kw),
     10: lambda **kw: _publish_simple(10, **kw),
+    11: _publish_x,
 }
 
 

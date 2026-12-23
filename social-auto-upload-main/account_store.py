@@ -131,6 +131,13 @@ PLATFORMS: dict[int, dict[str, Any]] = {
         "id_storage": ("user_id", "userId", "USER_ID"),
         "id_cookies": (),
     },
+    11: {
+        "key": "x",
+        "label": "X",
+        # auth_token/ct0 是凭据本身，不当身份；拿不到强身份按 cookie 文件去重
+        "id_storage": (),
+        "id_cookies": (),
+    },
     10: {
         "key": "alipay",
         "label": "支付宝生活号",

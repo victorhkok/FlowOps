@@ -440,3 +440,26 @@ def post_video_tiktok(title, files, tags, account_file, publish_date=0, thumbnai
 def post_video_alipay(title, files, tags, account_file, publish_date=0, thumbnail_path="", desc=""):
     return post_video_simple(10, title, files, tags, account_file,
                              desc=desc, thumbnail_path=thumbnail_path)
+
+
+def post_x(title, files, tags, account_file, desc="", content_type="video"):
+    """X 发推入口：纯文字（files 为空）/ 带图（image-text）/ 带视频。
+
+    素材都在 videoFile/ 下（与其它平台一致，图文上传也落那里）。
+    一条任务 = 一条推文：多图一起挂，视频只取第一个（X 一条推文一个视频）。
+    无发布后回查，返回未验证结果由状态机兜住。
+    """
+    from uploader.x_uploader.main import XPost
+
+    cookies = [Path(BASE_DIR / "cookiesFile" / file) for file in account_file]
+    paths = [Path(BASE_DIR / "videoFile" / file) for file in (files or []) if str(file).strip()]
+    if content_type != "image-text" and len(paths) > 1:
+        paths = paths[:1]
+    results = []
+    for cookie in cookies:
+        logger.info("发布素材 platform=11(X) files={} title={} account={}",
+                    [p.name for p in paths], title, cookie.name)
+        app = XPost(title, [str(p) for p in paths], tags, str(cookie), desc=desc or "")
+        asyncio.run(app.main(), debug=False)
+        results.append(_unverified_result())
+    return results

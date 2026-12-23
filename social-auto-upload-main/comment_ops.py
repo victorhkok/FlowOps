@@ -87,7 +87,7 @@ ACTION_BUTTON_KEYWORDS: dict[str, tuple[str, ...]] = {
 }
 
 # 平台中文名 -> 平台编号（与 user_info.type 一致）。
-PLATFORM_NAMES = {1: "小红书", 2: "视频号", 3: "抖音", 4: "快手", 5: "微博", 6: "百家号"}
+PLATFORM_NAMES = {1: "小红书", 2: "视频号", 3: "抖音", 4: "快手", 5: "微博", 6: "百家号", 7: "虎扑", 8: "YouTube", 9: "TikTok", 10: "支付宝生活号", 11: "X"}
 PLATFORM_TYPES = {name: key for key, name in PLATFORM_NAMES.items()}
 
 # 各平台创作者中心的评论管理页。

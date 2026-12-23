@@ -33,7 +33,7 @@ import { http } from '@/utils/request'
 import { normalizePlatformCatalog } from '@/utils/platformCatalog'
 
 const fallbackPlatforms = [
-  '小红书', '视频号', '抖音', '快手', '微博', '百家号', '虎扑', 'YouTube', 'TikTok', '支付宝生活号'
+  '小红书', '视频号', '抖音', '快手', '微博', '百家号', '虎扑', 'YouTube', 'TikTok', '支付宝生活号', 'X'
 ]
 const platforms = ref(fallbackPlatforms)
 

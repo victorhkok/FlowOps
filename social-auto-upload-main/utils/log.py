@@ -46,6 +46,7 @@ BUSINESS_LOGGERS = (
     ("alipay_logger", "alipay", "logs/alipay.log"),
     ("weibo_logger", "weibo", "logs/weibo.log"),
     ("hupu_logger", "hupu", "logs/hupu.log"),
+    ("x_logger", "x", "logs/x.log"),
 )
 
 

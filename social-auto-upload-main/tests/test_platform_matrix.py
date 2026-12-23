@@ -29,10 +29,11 @@ EXPECTED_NAMES = {
     8: "YouTube",
     9: "TikTok",
     10: "支付宝生活号",
+    11: "X",
 }
 
 
-def test_matrix_covers_ten_platforms():
+def test_matrix_covers_all_platforms():
     assert set(PLATFORM_META) == set(EXPECTED_NAMES)
     assert PLATFORM_NAMES == EXPECTED_NAMES
 
@@ -81,7 +82,8 @@ def test_capability_flags_match_verified_reality():
 
 def test_title_limits_are_positive_and_sane():
     for platform, meta in PLATFORM_META.items():
-        assert 10 <= meta["title_max"] <= 120, f"{platform} 标题上限异常"
+        # X 单条推文 280 字，标题即正文，上限高于其它平台
+        assert 10 <= meta["title_max"] <= 280, f"{platform} 标题上限异常"
         assert 1 <= meta["tags_max"] <= 30
         assert 100 <= meta["desc_max"] <= 5000
 
