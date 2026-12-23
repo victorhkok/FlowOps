@@ -247,6 +247,38 @@ PLATFORM_LOGIN_TARGETS = {
         "auth_cookie_names": ("z_c0",),
         "login_url_hints": ("/signin",),
     },
+    "sohu": {
+        "type": 16,
+        "label": "搜狐号",
+        "url": "https://mp.sohu.com/",
+        "login_form": "",
+        "auth_cookie_names": ('ppinf', 'pprdig', 'passport'),
+        "login_url_hints": ('passport.sohu.com', '/login'),
+    },
+    "netease": {
+        "type": 17,
+        "label": "网易号",
+        "url": "https://mp.163.com/",
+        "login_form": "",
+        "auth_cookie_names": ('NTES_SESS', 'S_INFO', 'P_INFO'),
+        "login_url_hints": ('reg.163.com', '/login'),
+    },
+    "dayu": {
+        "type": 18,
+        "label": "大鱼号",
+        "url": "https://mp.dayu.com/",
+        "login_form": "",
+        "auth_cookie_names": ('cookie2', '_tb_token_', 'unb'),
+        "login_url_hints": ('login.taobao.com', '/login'),
+    },
+    "xueqiu": {
+        "type": 19,
+        "label": "雪球",
+        "url": "https://xueqiu.com/",
+        "login_form": "",
+        "auth_cookie_names": ('xq_a_token', 'xq_r_token', 'u'),
+        "login_url_hints": ('/login',),
+    },
     "toutiao": {
         "type": 15,
         "label": "头条号",
@@ -289,6 +321,10 @@ PLATFORM_AUTH_URL_PATTERNS: dict[str, tuple[str, ...]] = {
     "bilibili": ("api.bilibili.com/x/web-interface/nav", "member.bilibili.com"),
     "zhihu": ("www.zhihu.com/api/v4/me", "zhuanlan.zhihu.com"),
     "toutiao": ("mp.toutiao.com/mp/agw/", "mp.toutiao.com/profile_v4/"),
+    "sohu": ("mp.sohu.com",),
+    "netease": ("mp.163.com",),
+    "dayu": ("mp.dayu.com",),
+    "xueqiu": ("xueqiu.com",),
 }
 
 

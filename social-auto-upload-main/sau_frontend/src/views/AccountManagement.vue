@@ -775,7 +775,11 @@ const platformMeta = {
   '微信公众号': { key: 'wechat', type: 12, loginKey: 'wechat' },
   'B站': { key: 'bilibili', type: 13, loginKey: 'bilibili' },
   '知乎': { key: 'zhihu', type: 14, loginKey: 'zhihu' },
-  '头条号': { key: 'toutiao', type: 15, loginKey: 'toutiao' }
+  '头条号': { key: 'toutiao', type: 15, loginKey: 'toutiao' },
+  '搜狐号': { key: 'sohu', type: 16, loginKey: 'sohu' },
+  '网易号': { key: 'netease', type: 17, loginKey: 'netease' },
+  '大鱼号': { key: 'dayu', type: 18, loginKey: 'dayu' },
+  '雪球': { key: 'xueqiu', type: 19, loginKey: 'xueqiu' }
 }
 const platformOptions = Object.keys(platformMeta)
 // 走"官方登录窗口"的平台：把平台真实登录页拉到对话框里完成登录。

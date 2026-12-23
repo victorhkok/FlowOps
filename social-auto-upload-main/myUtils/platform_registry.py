@@ -197,6 +197,54 @@ PLATFORM_META: dict[int, dict[str, Any]] = {
         "tags_max": 10,
         "desc_max": 5000,
     },
+    16: {
+        "name": "搜狐号",
+        "supports_timer": True,
+        "supports_draft": False,
+        "verification_supported": False,
+        "supports_image_text": True,
+        "supports_article": True,
+        "supports_remote_manage": False,
+        "title_max": 64,
+        "tags_max": 10,
+        "desc_max": 5000,
+    },
+    17: {
+        "name": "网易号",
+        "supports_timer": True,
+        "supports_draft": False,
+        "verification_supported": False,
+        "supports_image_text": True,
+        "supports_article": True,
+        "supports_remote_manage": False,
+        "title_max": 50,
+        "tags_max": 10,
+        "desc_max": 5000,
+    },
+    18: {
+        "name": "大鱼号",
+        "supports_timer": True,
+        "supports_draft": False,
+        "verification_supported": False,
+        "supports_image_text": True,
+        "supports_article": True,
+        "supports_remote_manage": False,
+        "title_max": 50,
+        "tags_max": 10,
+        "desc_max": 5000,
+    },
+    19: {
+        "name": "雪球",
+        "supports_timer": True,
+        "supports_draft": False,
+        "verification_supported": False,
+        "supports_image_text": True,
+        "supports_article": True,
+        "supports_remote_manage": False,
+        "title_max": 50,
+        "tags_max": 10,
+        "desc_max": 5000,
+    },
     15: {
         "name": "头条号",
         "supports_timer": True,
@@ -478,6 +526,43 @@ def _publish_toutiao(**kw):
     )
 
 
+def _publish_sohu(**kw):
+    from myUtils.postVideo import post_sohu
+    return post_sohu(
+        title=kw["title"], files=kw.get("files") or [], tags=kw["tags"],
+        account_file=kw["account_list"], desc=kw.get("desc", ""),
+        content_type=kw.get("contentType") or "image-text",
+        thumbnail_path=kw.get("thumbnail", "") or "",
+    )
+
+def _publish_netease(**kw):
+    from myUtils.postVideo import post_netease
+    return post_netease(
+        title=kw["title"], files=kw.get("files") or [], tags=kw["tags"],
+        account_file=kw["account_list"], desc=kw.get("desc", ""),
+        content_type=kw.get("contentType") or "image-text",
+        thumbnail_path=kw.get("thumbnail", "") or "",
+    )
+
+def _publish_dayu(**kw):
+    from myUtils.postVideo import post_dayu
+    return post_dayu(
+        title=kw["title"], files=kw.get("files") or [], tags=kw["tags"],
+        account_file=kw["account_list"], desc=kw.get("desc", ""),
+        content_type=kw.get("contentType") or "image-text",
+        thumbnail_path=kw.get("thumbnail", "") or "",
+    )
+
+def _publish_xueqiu(**kw):
+    from myUtils.postVideo import post_xueqiu
+    return post_xueqiu(
+        title=kw["title"], files=kw.get("files") or [], tags=kw["tags"],
+        account_file=kw["account_list"], desc=kw.get("desc", ""),
+        content_type=kw.get("contentType") or "image-text",
+        thumbnail_path=kw.get("thumbnail", "") or "",
+    )
+
+
 PUBLISHERS: dict[int, Callable[..., None]] = {
     1: _publish_xhs,
     2: _publish_tencent,
@@ -494,6 +579,10 @@ PUBLISHERS: dict[int, Callable[..., None]] = {
     13: _publish_bilibili,
     14: _publish_zhihu,
     15: _publish_toutiao,
+    16: _publish_sohu,
+    17: _publish_netease,
+    18: _publish_dayu,
+    19: _publish_xueqiu,
 }
 
 

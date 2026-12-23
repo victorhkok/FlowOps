@@ -51,6 +51,10 @@ BUSINESS_LOGGERS = (
     ("bilibili_logger", "bilibili", "logs/bilibili.log"),
     ("zhihu_logger", "zhihu", "logs/zhihu.log"),
     ("toutiao_logger", "toutiao", "logs/toutiao.log"),
+    ("sohu_logger", "sohu", "logs/sohu.log"),
+    ("netease_logger", "netease", "logs/netease.log"),
+    ("dayu_logger", "dayu", "logs/dayu.log"),
+    ("xueqiu_logger", "xueqiu", "logs/xueqiu.log"),
 )
 
 

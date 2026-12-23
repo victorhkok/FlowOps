@@ -87,6 +87,10 @@ PLATFORM_SESSION_COOKIES: dict[int, tuple[str, ...]] = {
     13: ("SESSDATA", "bili_jct", "DedeUserID"),                           # B站
     14: ("z_c0",),                                                        # 知乎
     15: ("sessionid", "sessionid_ss"),                                    # 头条号
+    16: ('ppinf', 'pprdig', 'passport'),  # 搜狐号
+    17: ('NTES_SESS', 'S_INFO', 'P_INFO'),  # 网易号
+    18: ('cookie2', '_tb_token_', 'unb'),  # 大鱼号
+    19: ('xq_a_token', 'xq_r_token', 'u'),  # 雪球
 }
 
 #: 平台专属设备票：刷新它们 = 这次访问被平台当成一次真实浏览。
@@ -105,6 +109,10 @@ PLATFORM_DEVICE_COOKIES: dict[int, tuple[str, ...]] = {
     13: ("buvid3", "buvid4", "b_nut"),
     14: ("_xsrf", "d_c0"),
     15: ("tt_webid", "s_v_web_id"),
+    16: (),  # 搜狐号 设备票未确认
+    17: (),  # 网易号 设备票未确认
+    18: (),  # 大鱼号 设备票未确认
+    19: (),  # 雪球 设备票未确认
 }
 
 

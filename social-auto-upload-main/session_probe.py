@@ -123,6 +123,30 @@ PLATFORM_TOUCH_TARGETS: dict[int, dict[str, Any]] = {
         "login_markers": ("扫码登录", "登录知乎"),
         "risk_markers": ("安全验证", "账号已被封禁", "访问受限"),
     },
+    16: {
+        "label": "搜狐号",
+        "urls": ("https://mp.sohu.com/mpfe/v3/main/first-page",),
+        "login_markers": ("扫码登录", "请登录", "登录"),
+        "risk_markers": ("安全验证", "账号已被封禁", "访问受限", "操作频繁"),
+    },
+    17: {
+        "label": "网易号",
+        "urls": ("https://mp.163.com/index.html",),
+        "login_markers": ("扫码登录", "请登录", "登录"),
+        "risk_markers": ("安全验证", "账号已被封禁", "访问受限", "操作频繁"),
+    },
+    18: {
+        "label": "大鱼号",
+        "urls": ("https://mp.dayu.com/dashboard/index",),
+        "login_markers": ("扫码登录", "请登录", "登录"),
+        "risk_markers": ("安全验证", "账号已被封禁", "访问受限", "操作频繁"),
+    },
+    19: {
+        "label": "雪球",
+        "urls": ("https://xueqiu.com/",),
+        "login_markers": ("扫码登录", "请登录", "登录"),
+        "risk_markers": ("安全验证", "账号已被封禁", "访问受限", "操作频繁"),
+    },
     15: {
         "label": "头条号",
         "urls": ("https://mp.toutiao.com/profile_v4/index",),
@@ -407,7 +431,7 @@ async def touch_douyin(
 def probe_platform_label(platform: int | str) -> str:
     return {
         1: "小红书", 2: "视频号", 3: "抖音", 4: "快手", 5: "微博", 6: "百家号",
-        7: "虎扑", 8: "YouTube", 9: "TikTok", 10: "支付宝生活号", 11: "X", 12: "微信公众号", 13: "B站", 14: "知乎", 15: "头条号",
+        7: "虎扑", 8: "YouTube", 9: "TikTok", 10: "支付宝生活号", 11: "X", 12: "微信公众号", 13: "B站", 14: "知乎", 15: "头条号", 16: "搜狐号", 17: "网易号", 18: "大鱼号", 19: "雪球",
     }.get(int(platform or 0), f"平台{platform}")
 
 

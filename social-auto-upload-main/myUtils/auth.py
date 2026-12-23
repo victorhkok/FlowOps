@@ -315,6 +315,18 @@ async def check_cookie(type, file_path):
         case 15:
             from uploader.toutiao_uploader.main import cookie_auth as toutiao_cookie_auth
             return await toutiao_cookie_auth(str(Path(BASE_DIR / "cookiesFile" / file_path)))
+        case 16:
+            from uploader.sohu_uploader.main import cookie_auth as sohu_cookie_auth
+            return await sohu_cookie_auth(str(Path(BASE_DIR / "cookiesFile" / file_path)))
+        case 17:
+            from uploader.netease_uploader.main import cookie_auth as netease_cookie_auth
+            return await netease_cookie_auth(str(Path(BASE_DIR / "cookiesFile" / file_path)))
+        case 18:
+            from uploader.dayu_uploader.main import cookie_auth as dayu_cookie_auth
+            return await dayu_cookie_auth(str(Path(BASE_DIR / "cookiesFile" / file_path)))
+        case 19:
+            from uploader.xueqiu_uploader.main import cookie_auth as xueqiu_cookie_auth
+            return await xueqiu_cookie_auth(str(Path(BASE_DIR / "cookiesFile" / file_path)))
         case _:
             return False
 

@@ -562,3 +562,83 @@ def post_toutiao(title, files, tags, account_file, desc="",
         asyncio.run(app.main(), debug=False)
         results.append(_unverified_result())
     return results
+
+
+def post_sohu(title, files, tags, account_file, desc="",
+                 content_type="image-text", thumbnail_path=""):
+    """搜狐号入口：video=视频，其余=图文/长文。"""
+    from uploader.sohu_uploader.main import SohuPost
+
+    cookies = [Path(BASE_DIR / "cookiesFile" / file) for file in account_file]
+    paths = [Path(BASE_DIR / "videoFile" / file) for file in (files or [])
+             if str(file).strip() and str(file).strip() != "article"]
+    results = []
+    for cookie in cookies:
+        logger.info("发布 platform=16(搜狐号) type={} title={} account={}",
+                    content_type, title, cookie.name)
+        app = SohuPost(title, [str(p) for p in paths], tags, str(cookie),
+                          desc=desc or "", content_type=content_type or "image-text",
+                          thumbnail_path=thumbnail_path or "")
+        asyncio.run(app.main(), debug=False)
+        results.append(_unverified_result())
+    return results
+
+
+def post_netease(title, files, tags, account_file, desc="",
+                 content_type="image-text", thumbnail_path=""):
+    """网易号入口：video=视频，其余=图文/长文。"""
+    from uploader.netease_uploader.main import NeteasePost
+
+    cookies = [Path(BASE_DIR / "cookiesFile" / file) for file in account_file]
+    paths = [Path(BASE_DIR / "videoFile" / file) for file in (files or [])
+             if str(file).strip() and str(file).strip() != "article"]
+    results = []
+    for cookie in cookies:
+        logger.info("发布 platform=17(网易号) type={} title={} account={}",
+                    content_type, title, cookie.name)
+        app = NeteasePost(title, [str(p) for p in paths], tags, str(cookie),
+                          desc=desc or "", content_type=content_type or "image-text",
+                          thumbnail_path=thumbnail_path or "")
+        asyncio.run(app.main(), debug=False)
+        results.append(_unverified_result())
+    return results
+
+
+def post_dayu(title, files, tags, account_file, desc="",
+                 content_type="image-text", thumbnail_path=""):
+    """大鱼号入口：video=视频，其余=图文/长文。"""
+    from uploader.dayu_uploader.main import DayuPost
+
+    cookies = [Path(BASE_DIR / "cookiesFile" / file) for file in account_file]
+    paths = [Path(BASE_DIR / "videoFile" / file) for file in (files or [])
+             if str(file).strip() and str(file).strip() != "article"]
+    results = []
+    for cookie in cookies:
+        logger.info("发布 platform=18(大鱼号) type={} title={} account={}",
+                    content_type, title, cookie.name)
+        app = DayuPost(title, [str(p) for p in paths], tags, str(cookie),
+                          desc=desc or "", content_type=content_type or "image-text",
+                          thumbnail_path=thumbnail_path or "")
+        asyncio.run(app.main(), debug=False)
+        results.append(_unverified_result())
+    return results
+
+
+def post_xueqiu(title, files, tags, account_file, desc="",
+                 content_type="image-text", thumbnail_path=""):
+    """雪球入口：video=视频，其余=图文/长文（动态可纯文字）。"""
+    from uploader.xueqiu_uploader.main import XueqiuPost
+
+    cookies = [Path(BASE_DIR / "cookiesFile" / file) for file in account_file]
+    paths = [Path(BASE_DIR / "videoFile" / file) for file in (files or [])
+             if str(file).strip() and str(file).strip() != "article"]
+    results = []
+    for cookie in cookies:
+        logger.info("发布 platform=19(雪球) type={} title={} account={}",
+                    content_type, title, cookie.name)
+        app = XueqiuPost(title, [str(p) for p in paths], tags, str(cookie),
+                          desc=desc or "", content_type=content_type or "image-text",
+                          thumbnail_path=thumbnail_path or "")
+        asyncio.run(app.main(), debug=False)
+        results.append(_unverified_result())
+    return results

@@ -163,6 +163,30 @@ PLATFORMS: dict[int, dict[str, Any]] = {
         "id_storage": (),
         "id_cookies": (),
     },
+    16: {
+        "key": "sohu",
+        "label": "搜狐号",
+        "id_storage": (),
+        "id_cookies": ('ppinf',),
+    },
+    17: {
+        "key": "netease",
+        "label": "网易号",
+        "id_storage": (),
+        "id_cookies": ('NTES_SESS',),
+    },
+    18: {
+        "key": "dayu",
+        "label": "大鱼号",
+        "id_storage": (),
+        "id_cookies": ('cookie2',),
+    },
+    19: {
+        "key": "xueqiu",
+        "label": "雪球",
+        "id_storage": (),
+        "id_cookies": ('xq_a_token',),
+    },
     10: {
         "key": "alipay",
         "label": "支付宝生活号",
