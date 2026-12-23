@@ -642,3 +642,63 @@ def post_xueqiu(title, files, tags, account_file, desc="",
         asyncio.run(app.main(), debug=False)
         results.append(_unverified_result())
     return results
+
+
+def post_instagram(title, files, tags, account_file, desc="",
+                 content_type="image-text", thumbnail_path=""):
+    """Instagram入口。"""
+    from uploader.instagram_uploader.main import InstagramPost
+    cookies = [Path(BASE_DIR / "cookiesFile" / file) for file in account_file]
+    paths = [Path(BASE_DIR / "videoFile" / file) for file in (files or []) if str(file).strip() and str(file).strip() != "article"]
+    results = []
+    for cookie in cookies:
+        logger.info("发布 platform=20(Instagram) type={} title={} account={}", content_type, title, cookie.name)
+        app = InstagramPost(title, [str(p) for p in paths], tags, str(cookie), desc=desc or "", content_type=content_type or "image-text", thumbnail_path=thumbnail_path or "")
+        asyncio.run(app.main(), debug=False)
+        results.append(_unverified_result())
+    return results
+
+
+def post_threads(title, files, tags, account_file, desc="",
+                 content_type="image-text", thumbnail_path=""):
+    """Threads入口。"""
+    from uploader.threads_uploader.main import ThreadsPost
+    cookies = [Path(BASE_DIR / "cookiesFile" / file) for file in account_file]
+    paths = [Path(BASE_DIR / "videoFile" / file) for file in (files or []) if str(file).strip() and str(file).strip() != "article"]
+    results = []
+    for cookie in cookies:
+        logger.info("发布 platform=21(Threads) type={} title={} account={}", content_type, title, cookie.name)
+        app = ThreadsPost(title, [str(p) for p in paths], tags, str(cookie), desc=desc or "", content_type=content_type or "image-text", thumbnail_path=thumbnail_path or "")
+        asyncio.run(app.main(), debug=False)
+        results.append(_unverified_result())
+    return results
+
+
+def post_facebook(title, files, tags, account_file, desc="",
+                 content_type="image-text", thumbnail_path=""):
+    """Facebook Page入口。"""
+    from uploader.facebook_uploader.main import FacebookPost
+    cookies = [Path(BASE_DIR / "cookiesFile" / file) for file in account_file]
+    paths = [Path(BASE_DIR / "videoFile" / file) for file in (files or []) if str(file).strip() and str(file).strip() != "article"]
+    results = []
+    for cookie in cookies:
+        logger.info("发布 platform=22(Facebook Page) type={} title={} account={}", content_type, title, cookie.name)
+        app = FacebookPost(title, [str(p) for p in paths], tags, str(cookie), desc=desc or "", content_type=content_type or "image-text", thumbnail_path=thumbnail_path or "")
+        asyncio.run(app.main(), debug=False)
+        results.append(_unverified_result())
+    return results
+
+
+def post_linkedin(title, files, tags, account_file, desc="",
+                 content_type="image-text", thumbnail_path=""):
+    """LinkedIn入口。"""
+    from uploader.linkedin_uploader.main import LinkedinPost
+    cookies = [Path(BASE_DIR / "cookiesFile" / file) for file in account_file]
+    paths = [Path(BASE_DIR / "videoFile" / file) for file in (files or []) if str(file).strip() and str(file).strip() != "article"]
+    results = []
+    for cookie in cookies:
+        logger.info("发布 platform=23(LinkedIn) type={} title={} account={}", content_type, title, cookie.name)
+        app = LinkedinPost(title, [str(p) for p in paths], tags, str(cookie), desc=desc or "", content_type=content_type or "image-text", thumbnail_path=thumbnail_path or "")
+        asyncio.run(app.main(), debug=False)
+        results.append(_unverified_result())
+    return results

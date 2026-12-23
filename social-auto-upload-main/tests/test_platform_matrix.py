@@ -38,6 +38,10 @@ EXPECTED_NAMES = {
     17: "网易号",
     18: "大鱼号",
     19: "雪球",
+    20: "Instagram",
+    21: "Threads",
+    22: "Facebook Page",
+    23: "LinkedIn",
 }
 
 
@@ -90,8 +94,8 @@ def test_capability_flags_match_verified_reality():
 
 def test_title_limits_are_positive_and_sane():
     for platform, meta in PLATFORM_META.items():
-        # X 单条推文 280 字，标题即正文，上限高于其它平台
-        assert 10 <= meta["title_max"] <= 280, f"{platform} 标题上限异常"
+        # X 单条 280/Threads 单条 500 字，标题即正文，上限高于其它平台
+        assert 10 <= meta["title_max"] <= 500, f"{platform} 标题上限异常"
         assert 1 <= meta["tags_max"] <= 30
         assert 100 <= meta["desc_max"] <= 5000
 

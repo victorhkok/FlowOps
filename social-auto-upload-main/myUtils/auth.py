@@ -327,6 +327,18 @@ async def check_cookie(type, file_path):
         case 19:
             from uploader.xueqiu_uploader.main import cookie_auth as xueqiu_cookie_auth
             return await xueqiu_cookie_auth(str(Path(BASE_DIR / "cookiesFile" / file_path)))
+        case 20:
+            from uploader.instagram_uploader.main import cookie_auth as instagram_cookie_auth
+            return await instagram_cookie_auth(str(Path(BASE_DIR / "cookiesFile" / file_path)))
+        case 21:
+            from uploader.threads_uploader.main import cookie_auth as threads_cookie_auth
+            return await threads_cookie_auth(str(Path(BASE_DIR / "cookiesFile" / file_path)))
+        case 22:
+            from uploader.facebook_uploader.main import cookie_auth as facebook_cookie_auth
+            return await facebook_cookie_auth(str(Path(BASE_DIR / "cookiesFile" / file_path)))
+        case 23:
+            from uploader.linkedin_uploader.main import cookie_auth as linkedin_cookie_auth
+            return await linkedin_cookie_auth(str(Path(BASE_DIR / "cookiesFile" / file_path)))
         case _:
             return False
 

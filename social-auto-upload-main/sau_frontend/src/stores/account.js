@@ -59,7 +59,11 @@ export const useAccountStore = defineStore('account', () => {
     16: '搜狐号',
     17: '网易号',
     18: '大鱼号',
-    19: '雪球'
+    19: '雪球',
+    20: 'Instagram',
+    21: 'Threads',
+    22: 'Facebook Page',
+    23: 'LinkedIn'
   }
   
   // 设置账号列表

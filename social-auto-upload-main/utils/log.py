@@ -55,6 +55,10 @@ BUSINESS_LOGGERS = (
     ("netease_logger", "netease", "logs/netease.log"),
     ("dayu_logger", "dayu", "logs/dayu.log"),
     ("xueqiu_logger", "xueqiu", "logs/xueqiu.log"),
+    ("instagram_logger", "instagram", "logs/instagram.log"),
+    ("threads_logger", "threads", "logs/threads.log"),
+    ("facebook_logger", "facebook", "logs/facebook.log"),
+    ("linkedin_logger", "linkedin", "logs/linkedin.log"),
 )
 
 

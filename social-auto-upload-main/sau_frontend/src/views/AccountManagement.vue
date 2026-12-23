@@ -779,7 +779,11 @@ const platformMeta = {
   '搜狐号': { key: 'sohu', type: 16, loginKey: 'sohu' },
   '网易号': { key: 'netease', type: 17, loginKey: 'netease' },
   '大鱼号': { key: 'dayu', type: 18, loginKey: 'dayu' },
-  '雪球': { key: 'xueqiu', type: 19, loginKey: 'xueqiu' }
+  '雪球': { key: 'xueqiu', type: 19, loginKey: 'xueqiu' },
+  'Instagram': { key: 'instagram', type: 20, loginKey: 'instagram' },
+  'Threads': { key: 'threads', type: 21, loginKey: 'threads' },
+  'Facebook Page': { key: 'facebook', type: 22, loginKey: 'facebook' },
+  'LinkedIn': { key: 'linkedin', type: 23, loginKey: 'linkedin' }
 }
 const platformOptions = Object.keys(platformMeta)
 // 走"官方登录窗口"的平台：把平台真实登录页拉到对话框里完成登录。

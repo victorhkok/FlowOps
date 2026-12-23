@@ -245,6 +245,54 @@ PLATFORM_META: dict[int, dict[str, Any]] = {
         "tags_max": 10,
         "desc_max": 5000,
     },
+    20: {
+        "name": "Instagram",
+        "supports_timer": True,
+        "supports_draft": False,
+        "verification_supported": False,
+        "supports_image_text": True,
+        "supports_article": False,
+        "supports_remote_manage": False,
+        "title_max": 100,
+        "tags_max": 30,
+        "desc_max": 2200,
+    },
+    21: {
+        "name": "Threads",
+        "supports_timer": True,
+        "supports_draft": False,
+        "verification_supported": False,
+        "supports_image_text": True,
+        "supports_article": False,
+        "supports_remote_manage": False,
+        "title_max": 500,
+        "tags_max": 10,
+        "desc_max": 500,
+    },
+    22: {
+        "name": "Facebook Page",
+        "supports_timer": True,
+        "supports_draft": False,
+        "verification_supported": False,
+        "supports_image_text": True,
+        "supports_article": False,
+        "supports_remote_manage": False,
+        "title_max": 500,
+        "tags_max": 30,
+        "desc_max": 5000,
+    },
+    23: {
+        "name": "LinkedIn",
+        "supports_timer": True,
+        "supports_draft": False,
+        "verification_supported": False,
+        "supports_image_text": True,
+        "supports_article": True,
+        "supports_remote_manage": False,
+        "title_max": 300,
+        "tags_max": 30,
+        "desc_max": 3000,
+    },
     15: {
         "name": "头条号",
         "supports_timer": True,
@@ -563,6 +611,22 @@ def _publish_xueqiu(**kw):
     )
 
 
+def _publish_instagram(**kw):
+    from myUtils.postVideo import post_instagram
+    return post_instagram(title=kw["title"], files=kw.get("files") or [], tags=kw["tags"], account_file=kw["account_list"], desc=kw.get("desc", ""), content_type=kw.get("contentType") or "image-text", thumbnail_path=kw.get("thumbnail", "") or "")
+
+def _publish_threads(**kw):
+    from myUtils.postVideo import post_threads
+    return post_threads(title=kw["title"], files=kw.get("files") or [], tags=kw["tags"], account_file=kw["account_list"], desc=kw.get("desc", ""), content_type=kw.get("contentType") or "image-text", thumbnail_path=kw.get("thumbnail", "") or "")
+
+def _publish_facebook(**kw):
+    from myUtils.postVideo import post_facebook
+    return post_facebook(title=kw["title"], files=kw.get("files") or [], tags=kw["tags"], account_file=kw["account_list"], desc=kw.get("desc", ""), content_type=kw.get("contentType") or "image-text", thumbnail_path=kw.get("thumbnail", "") or "")
+
+def _publish_linkedin(**kw):
+    from myUtils.postVideo import post_linkedin
+    return post_linkedin(title=kw["title"], files=kw.get("files") or [], tags=kw["tags"], account_file=kw["account_list"], desc=kw.get("desc", ""), content_type=kw.get("contentType") or "image-text", thumbnail_path=kw.get("thumbnail", "") or "")
+
 PUBLISHERS: dict[int, Callable[..., None]] = {
     1: _publish_xhs,
     2: _publish_tencent,
@@ -583,6 +647,10 @@ PUBLISHERS: dict[int, Callable[..., None]] = {
     17: _publish_netease,
     18: _publish_dayu,
     19: _publish_xueqiu,
+    20: _publish_instagram,
+    21: _publish_threads,
+    22: _publish_facebook,
+    23: _publish_linkedin,
 }
 
 

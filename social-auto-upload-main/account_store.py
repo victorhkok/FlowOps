@@ -187,6 +187,30 @@ PLATFORMS: dict[int, dict[str, Any]] = {
         "id_storage": (),
         "id_cookies": ('xq_a_token',),
     },
+    20: {
+        "key": "instagram",
+        "label": "Instagram",
+        "id_storage": (),
+        "id_cookies": ('sessionid', 'ds_user_id'),
+    },
+    21: {
+        "key": "threads",
+        "label": "Threads",
+        "id_storage": (),
+        "id_cookies": ('sessionid', 'ds_user_id'),
+    },
+    22: {
+        "key": "facebook",
+        "label": "Facebook Page",
+        "id_storage": (),
+        "id_cookies": ('c_user', 'xs'),
+    },
+    23: {
+        "key": "linkedin",
+        "label": "LinkedIn",
+        "id_storage": (),
+        "id_cookies": ('li_at',),
+    },
     10: {
         "key": "alipay",
         "label": "支付宝生活号",

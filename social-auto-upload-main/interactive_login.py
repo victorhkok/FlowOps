@@ -279,6 +279,38 @@ PLATFORM_LOGIN_TARGETS = {
         "auth_cookie_names": ('xq_a_token', 'xq_r_token', 'u'),
         "login_url_hints": ('/login',),
     },
+    "instagram": {
+        "type": 20,
+        "label": "Instagram",
+        "url": "https://www.instagram.com/accounts/login/",
+        "login_form": "",
+        "auth_cookie_names": ('sessionid', 'ds_user_id'),
+        "login_url_hints": ('/accounts/login', '/challenge'),
+    },
+    "threads": {
+        "type": 21,
+        "label": "Threads",
+        "url": "https://www.threads.net/login",
+        "login_form": "",
+        "auth_cookie_names": ('sessionid', 'ds_user_id'),
+        "login_url_hints": ('/login',),
+    },
+    "facebook": {
+        "type": 22,
+        "label": "Facebook Page",
+        "url": "https://www.facebook.com/login",
+        "login_form": "",
+        "auth_cookie_names": ('c_user', 'xs'),
+        "login_url_hints": ('/login', '/checkpoint'),
+    },
+    "linkedin": {
+        "type": 23,
+        "label": "LinkedIn",
+        "url": "https://www.linkedin.com/login",
+        "login_form": "",
+        "auth_cookie_names": ('li_at',),
+        "login_url_hints": ('/login', '/checkpoint'),
+    },
     "toutiao": {
         "type": 15,
         "label": "头条号",
@@ -325,6 +357,10 @@ PLATFORM_AUTH_URL_PATTERNS: dict[str, tuple[str, ...]] = {
     "netease": ("mp.163.com",),
     "dayu": ("mp.dayu.com",),
     "xueqiu": ("xueqiu.com",),
+    "instagram": ("instagram.com",),
+    "threads": ("threads.net",),
+    "facebook": ("facebook.com",),
+    "linkedin": ("linkedin.com",),
 }
 
 
